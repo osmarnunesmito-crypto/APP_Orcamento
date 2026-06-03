@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Simone Nunes Buffet - Sistema de Orçamentos</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f0f4f8;
+      font-family: 'Inter', sans-serif;
+      padding: 30px 24px;
+      color: #1e2a41;
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* CABEÇALHO DO APP (NA TELA) */
+    .main-header {
+      background: linear-gradient(135deg, #0b2b3f 0%, #1c4e6e 100%);
+      border-radius: 28px;
+      padding: 18px 32px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .logo-icon {
+      background: #f9b23f;
+      width: 52px;
+      height: 52px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #1e2a41;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .logo-text h1 {
+      color: white;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .logo-text p {
+      color: #cfecfd;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .badge-version {
+      background: rgba(255,255,240,0.2);
+      padding: 8px 16px;
+      border-radius: 40px;
+      color: #FFE6C7;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* painéis */
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .form-panel {
+      flex: 1.2;
+      min-width: 320px;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #e2edf2;
+    }
+    .history-panel {
+      flex: 1.8;
+      min-width: 380px;
+      background: white;
+      border-radius: 28px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      border: 1px solid #e2edf2;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #1c4e6e;
+      border-left: 5px solid #f9b23f;
+      padding-left: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: #2c3e50;
+    }
+    input, select, textarea, datalist {
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid #cfdfe8;
+      font-family: 'Inter', monospace;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #f9b23f;
+      box-shadow: 0 0 0 3px rgba(249,178,63,0.2);
+    }
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+    .row-2cols {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .row-2cols .form-group {
+      flex: 1;
+    }
+    .extenso-hint {
+      background: #fef5e8;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: #b35f00;
+      margin-top: 6px;
+      display: inline-block;
+    }
+    .button-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-primary {
+      background: #1c6e4b;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .btn-primary:hover {
+      background: #0f5a3c;
+      transform: scale(0.98);
+    }
+    .btn-secondary {
+      background: #eef2f5;
+      color: #1e4663;
+      border: 1px solid #cbdde6;
+    }
+    .btn-secondary:hover {
+      background: #e2e9ef;
+    }
+    .btn-warning {
+      background: #f9b23f;
+      color: #2c2c2c;
+    }
+    .btn-danger {
+      background: #e0675a;
+      color: white;
+    }
+    .btn-sm {
+      padding: 6px 14px;
+      font-size: 0.75rem;
+    }
+
+    /* tabela histórico */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .history-table th, .history-table td {
+      padding: 12px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e0edf2;
+      vertical-align: middle;
+    }
+    .history-table th {
+      background: #e9f2f7;
+      font-weight: 700;
+      color: #1e4d6f;
+    }
+    .action-icons i {
+      font-size: 1.1rem;
+      margin: 0 6px;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .action-icons i.fa-edit { color: #f9b23f; }
+    .action-icons i.fa-trash-alt { color: #cc5a4a; }
+    .action-icons i.fa-print { color: #2c6e9e; }
+    .action-icons i:hover { opacity: 0.7; transform: scale(1.05); }
+
+    .empty-row td {
+      text-align: center;
+      padding: 30px;
+      color: #7d98aa;
+      font-style: italic;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.7rem;
+      color: #6a8aaa;
+    }
+
+    /* ESTILOS EXCLUSIVOS PARA IMPRESSÃO - TABELA COM CABEÇALHO REPETIDO */
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      .print-container {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Inter', 'Times New Roman', serif;
+      }
+      .print-table thead {
+        display: table-header-group;
+      }
+      .print-table tfoot {
+        display: table-footer-group;
+      }
+      .print-table th, .print-table td {
+        padding: 0;
+        vertical-align: top;
+        border: none;
+      }
+      .header-content, .footer-content {
+        background: white;
+      }
+      .content-cell {
+        padding: 0 8px;
+      }
+      /* Evitar quebras dentro de blocos grandes */
+      .menu-box, .detalhe, .info-bloco {
+        page-break-inside: avoid;
+      }
+      h3, .detalhe p, .menu-box {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="main-header">
+    <div class="logo-area">
+      <div class="logo-icon"><i class="fas fa-utensils"></i></div>
+      <div class="logo-text">
+        <h1>Simone Nunes Buffet</h1>
+        <p>CHEF DE COZINHA · SISTEMA DE ORÇAMENTOS</p>
+      </div>
+    </div>
+    <div class="badge-version"><i class="fas fa-database"></i> Banco interno (localStorage)</div>
+  </div>
+
+  <div class="dashboard">
+    <!-- Formulário -->
+    <div class="form-panel">
+      <h2><i class="fas fa-file-invoice-dollar"></i> Novo Orçamento</h2>
+      <form id="budgetForm">
+        <input type="hidden" id="editId" value="">
+        
+        <div class="form-group">
+          <label>Nome do Cliente / Empresa *</label>
+          <input list="clientesList" id="cliente" placeholder="Selecione ou digite um novo cliente" required autocomplete="off">
+          <datalist id="clientesList"></datalist>
+        </div>
+
+        <div class="row-2cols">
+          <div class="form-group">
+            <label>Aos cuidados de (Responsável) *</label>
+            <input type="text" id="responsavel" placeholder="Sra. Patrícia Azevedo" required>
+          </div>
+          <div class="form-group">
+            <label>Tipo de Buffet / Serviço *</label>
+            <select id="tipoServico">
+              <option value="Café da Manhã">Café da Manhã</option>
+              <option value="Coffee-Break">Coffee-Break</option>
+              <option value="Almoço">Almoço</option>
+              <option value="Jantar">Jantar</option>
+              <option value="Coquetel">Coquetel</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2cols">
+          <div class="form-group">
+            <label>Data do Evento *</label>
+            <input type="date" id="dataEvento" value="2026-06-17" required>
+          </div>
+          <div class="form-group">
+            <label>Endereço / Local do Evento *</label>
+            <input type="text" id="enderecoEvento" placeholder="Rua, número, bairro, cidade - local completo" required>
+          </div>
+        </div>
+        <div class="row-2cols">
+          <div class="form-group">
+            <label>Quantidade de Pessoas *</label>
+            <input type="number" id="quantidade" value="50" min="1" step="1" required>
+          </div>
+          <div class="form-group">
+            <label>Valor Unitário (R$) *</label>
+            <input type="text" id="valorUnitario" value="187,00" placeholder="0,00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição / Menu Detalhado * (inclua aqui também as informações de estrutura, brigada, louça, etc.)</label>
+          <textarea id="descricaoMenu" placeholder="Cole aqui o menu completo, entradas, pratos, sobremesas, bebidas, e também todas as informações adicionais de estrutura, quantidade de colaboradores, tipo de louça, etc."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Valor Total Calculado:</label>
+          <div style="background: #f0f7fa; padding: 12px; border-radius: 20px;">
+            <strong id="totalFormatado">R$ 0,00</strong>
+            <div id="totalExtenso" class="extenso-hint" style="margin-top: 5px;"></div>
+          </div>
+        </div>
+        <div class="button-group">
+          <button type="button" id="btnSalvarGerar" class="btn btn-primary"><i class="fas fa-save"></i> Salvar e Gerar PDF</button>
+          <button type="button" id="btnLimpar" class="btn btn-secondary"><i class="fas fa-eraser"></i> Limpar</button>
+          <button type="button" id="btnGerarAtual" class="btn btn-warning"><i class="fas fa-print"></i> Gerar PDF (sem salvar)</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Histórico -->
+    <div class="history-panel">
+      <h2><i class="fas fa-history"></i> Histórico de Orçamentos</h2>
+      <div class="table-wrapper">
+        <table class="history-table" id="historyTable">
+          <thead>
+            <tr><th>Cliente</th><th>Responsável</th><th>Serviço</th><th>Data Evento</th><th>Total</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="historyTbody"><tr class="empty-row"><td colspan="6">Nenhum orçamento salvo. Crie um novo!</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer><i class="fas fa-receipt"></i> Sistema profissional · Os orçamentos ficam salvos localmente · PDF com cabeçalho repetido e sem cortes</footer>
+</div>
+
+<script>
+  // ---------- LISTA DE CLIENTES ----------
+  const clientesLista = [
+    "ADRIANA MENEZES CORREA", "ANA CRISTINA", "ANA LUCIA T COSTA", "ANA M C MARQUES",
+    "ASSOC DOS PROCURADORES DO ESTADO DO AM", "ASSOCIAÇÃO PANAMAZONICA", "BANCO INTERNACIONAL",
+    "BORBOREMA BLASCH & HEBRON ADVOGADOS ASSOCIADOS", "CAIXA ECONOMICA FEDERAL", "CARLIETE BATISTA DE OLIVEIRA",
+    "CARLOS ALBERTO ROSAS MONTEIRAO", "CASTELLO BANCO CONSULTORIA ECONOMICA LIMITADA",
+    "CENTRO DE ESTUDOS JURIDICOS DO AMAZONAS", "CIEAM CENTRO DA INDUSTRIA DO ESTADO DO AMAZONAS",
+    "CLARA MARIA LINDOSO E LIMA", "CLAUDIA ROBERTA SOUZA RIBEIRO", "CLEONOR CABRAL DIAS", "CLINICA SAÚDE FEMININA",
+    "COHEN E DUARTE SERVIÇOS DE SAÚDE LTDA", "COIMPA INDUSTRIAL LTDA", "CONDOMINIO BELA VISTA ORQUIDEA",
+    "CONSELHO REGIONAL DE PSICOLOGIA 20ª REGIÃO", "CORDEIRO COMERCIO VAREJISTA DE HORTIFRUTI",
+    "CORDEIRO COMERCIO VAREJISTA HORTIFRUTIGR", "CRISTIANE DA CRUZ PIMENTA", "CRISTIANO DOS REIS FERNANDES",
+    "CRISTINE ELIAS SADALA MASCATO", "DEPOSITO SIMON NÃO SABE O NOME DA CLIENTE", "DIEGO ENRIQUE LINARES TRONCOSO",
+    "DR. DIEGO TRANCOSO", "DRA. JULIANA", "EDNA MARIA FERNANDES BARBOSA", "ELIANA CÁSSIA CASSIA DE SOUZA PINHEIRO",
+    "EQI INVESTIMENTOS CORRETORA DE TITULOS E VALORES IMOB", "ESCRITORIO ANEXO DA EMBAIXADA DA ALEMANHA",
+    "EVELY ROSAS DUARTE", "FARAH MAMED CANDIDO", "FERNANDO MANOEL D P SILVA", "FRANCISCA F SILVEIR",
+    "FUNDACAO AMAZONIA SUSTENTAVEL - FAS", "GR MONDELLE COMERCIO DE CONFECCOES LTDA", "HELENA V DA S C GADELHA",
+    "HELENA VITORIA DA SILVA CRUZ", "HELIANA", "HIRVANA MARIA BARROSO LEVY", "IAI PROMOÇÕES LTDA",
+    "IMPRESSORA AMAZONENSE LTDA", "INDRA BRASIL SOLUÇÕES E SERVIÇOS TECNOLOGICOS LTDA", "ISABELLA G S DANTAS",
+    "J G CONSULTORIA E ASSESSORIA NA AREA DE", "JAIRO MENEZES DOS SANTOS", "JHULLY ANNE FERREIRA MONTEIRO",
+    "JOAO CARLOS DANTONA MUNIZ", "JOAO RONALDO MELO MOTA", "JOÃO RONALDO MELO MOTA", "JOSÉ FORTUNATO DA SILVA NETO",
+    "JOSÉ MARIA DE SOUZA CRUZ", "JULIAN DE ARAUJO MELO", "KARINA MENEZES DE MACEDO", "LARISSA PEREIRA GOMES FIGUEIREDO",
+    "LARISSA VIANEZ FIGUEIRA", "LAURA MARIA RIBEIRO HAGGE", "LENUBIA ALCANTARA ABDEL AZIZ", "LILIA MARIA DANTONA MUNIZ",
+    "LISIEUX RIBEIRO LIM", "LUCIA REGINA VIANEZ NASSER", "LUCIANA (REGINA E P DE OLIVEIRA)", "LUCIANA CLIENTE NOVA",
+    "LUCIANA PINHEIRO DE OLIVEIRA", "LUDMYLA ALCANTRA ABDEL AZIZ", "LUISA CRISNA LIRA DA FONSECA", "MANUELA DANTAS CORREA LIMA",
+    "MARCUS ASSAYAG COHEN", "MARCUS LUIZ B BARROS", "MARIA DA GRAÇA DESIDERI TINO", "MARIA DE FATIMA R MESQUITA",
+    "MARIA DE LOUDES MARINHO M CARVALHO", "MARIA IGNES C LIMA", "MARIA JOSÉ A C MARTINIS", "MARIA LUCIA T COSTA",
+    "MARIO ADOLFO ARYCE DE CASTRO FILHO", "MÁRIO CESAR", "MARIO CESAR DE OLIVEIRA PIMENTA", "MARIO CESAR MEDEIROS NUNES",
+    "MARTA FARIA E CUNHA MONTEIRO", "MAURICIO CORREA LOPEZ JUNIOR", "MERCEDES TAVARES DE SA", "MIGUEL F AGUIAR JUNIOR",
+    "MONICA ARMOND DE MELO", "MONUMENTA COMUNICAÇÃO E ESTRATÉGIAS SOCIAIS LTDA", "MV CONSTRUÇÃO CIVIL LTDA",
+    "NEIBE DA SILVA ARAUJO JUNIOR", "NEUZA MARIA MONTEIRO ALVES BRANCO DE S RODRIGUES DA SILVA", "NORMA DA SILVA JATOBÁ",
+    "NUBIA MARTINS DE LIMA", "OFFICE 145 EMPREENDI -", "ONE ASSESSORES DE INVESTIMENTO", "ORDEM DOS ADVOGADOS DO BRASIL",
+    "PAULO FREDERICO RAMOS DE OLIVEIRA", "PAULO RICARDO", "PETROLEO BRASILEIRO S A PETROBRAS", "PP&C CONTABIL S.S",
+    "RAUL CARLOS ARAUJO ANDRADE", "RICARDO LONGHI", "ROBERTO CESAR DE CASTRO UCHOA", "ROSANA BIANCA DE VASCONCELOS",
+    "ROSILENE MELO PIMENTEL", "RUTH MARIA MELO MAKAREM", "SAMYLA SABRINA TENAZOR SOUZA", "SANDRA DARWICH",
+    "SANDRA DE SOUSA COELHO", "SHINTIA LIMA CAVALCANTE MEDEIROS", "SILMAR MARIA MEDEIROS NUNES RABELLO",
+    "SILVANA MARIA MEDEIROS NUNES RABELLO", "SOCORRO GUIMARÃES DA SILVA DANTAS", "SOLLAR ASSESSORIA DE EVENTOS",
+    "SONIA THEREZA GOMES MONTEIRO", "THEREZA CRISTINA SILVA DE BRITO", "TRIBUNAL REGIONAL DO TRABALHO DA 11 REGIAO",
+    "VALDIR CORREA DE MELO", "VLADIA VIANEZ FIGUEIRA", "VOETUR TURISMO E REPRESENTACOES LTDA", "WLC CALÇADOS - EPP",
+    "YARA VASCONCELOS SOCIEDADE INDIVIDUAL DE", "YEDA TAVARE DOS SANTO ROMERO", "YONE SILVA GURGEL CARDOSO"
+  ];
+
+  const datalist = document.getElementById('clientesList');
+  clientesLista.forEach(cliente => {
+    const option = document.createElement('option');
+    option.value = cliente;
+    datalist.appendChild(option);
+  });
+
+  // Função para tratar artigo (À/AO)
+  function preposicaoParaCliente(nomeCliente) {
+    if (!nomeCliente) return "À";
+    const upper = nomeCliente.toUpperCase().trim();
+    const masculinos = ["BANCO", "CENTRO", "CONSELHO", "TRIBUNAL", "ESCRITORIO", "INSTITUTO", "SINDICATO", "DEPARTAMENTO", "MUSEU", "HOSPITAL", "CLUBE", "PARQUE", "TEATRO", "CINEMA", "RESTAURANTE", "HOTEL", "CONDOMINIO", "SESC", "SENAI", "SESI", "IEL", "FIEAM", "CNA", "SENAR", "OAB"];
+    for (let m of masculinos) {
+      if (upper.includes(m)) return "AO";
+    }
+    const ultimaLetra = nomeCliente.slice(-1).toUpperCase();
+    if (ultimaLetra === "A") return "À";
+    return "AO";
+  }
+
+  // ---------- BANCO DE DADOS ----------
+  let budgets = [];
+
+  function loadFromStorage() {
+    const stored = localStorage.getItem("simone_buffet_budgets_v4");
+    if (stored) {
+      budgets = JSON.parse(stored);
+    } else {
+      const exemplo = {
+        id: Date.now(),
+        cliente: "PETROLEO BRASILEIRO S A PETROBRAS",
+        responsavel: "Sra. Patrícia Azevedo",
+        tipoServico: "Almoço",
+        dataEvento: "2026-06-17",
+        enderecoEvento: "EDIMAN - Rua Campina Verde, 124, Manaus/AM",
+        quantidade: 50,
+        valorUnitarioNum: 187.00,
+        descricaoMenu: `## 1. MENU ALMOÇO PREMIUM
+
+Entradas e Saladas:
+• Salada verde
+• Salada de legumes cozidos no vapor
+
+Pratos Principais:
+• Arroz
+• Arroz integral
+• Feijão
+• Purê de batatas gratinado
+• Filet mignon com cebolas caramelizadas
+• Filet de Pirarucu com manteiga de ervas
+• Talharim à Parisiense
+• Cuscuz com legumes (vegano)
+
+Sobremesas:
+• Pudim de leite
+• Gelatto de cupuaçu
+• Frutas da estação
+
+Bebidas:
+• Água mineral
+• Suco natural de 02 sabores
+
+ESTRUTURA:
+• Brigada de 03 colaboradores uniformizados
+• Louça, talheres e copos padrão Grand Hotel
+• Toda a estrutura necessária (exceto mesas e cadeiras dos convidados)`,
+        totalNum: 9350.00,
+        criadoEm: new Date().toISOString()
+      };
+      budgets = [exemplo];
+      saveToStorage();
+    }
+    renderHistory();
+  }
+
+  function saveToStorage() {
+    localStorage.setItem("simone_buffet_budgets_v4", JSON.stringify(budgets));
+  }
+
+  // Formatadores
+  function formatMoneyBRL(value) {
+    return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function numberToExtensoReais(valor) {
+    if (isNaN(valor)) return "zero reais";
+    const reais = Math.floor(valor);
+    const centavos = Math.round((valor - reais) * 100);
+    const extensoReais = valorPorExtenso(reais);
+    let resultado = extensoReais + (reais === 1 ? " real" : " reais");
+    if (centavos > 0) {
+      const extensoCentavos = valorPorExtenso(centavos);
+      resultado += ` e ${extensoCentavos} ${centavos === 1 ? "centavo" : "centavos"}`;
+    }
+    return resultado;
+  }
+
+  function valorPorExtenso(num) {
+    if (num === 0) return "zero";
+    const unidades = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
+    const especiais10 = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
+    const dezenas = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"];
+    const centenas = ["", "cento", "duzentos", "trezentos", "quatrocentos", "quinhentos", "seiscentos", "setecentos", "oitocentos", "novecentos"];
+
+    function converteMilhar(n) {
+      if (n === 0) return "";
+      if (n === 100) return "cem";
+      let str = "";
+      const c = Math.floor(n / 100);
+      const resto = n % 100;
+      if (c > 0) str += centenas[c];
+      if (resto > 0) {
+        if (c > 0) str += " e ";
+        if (resto < 10) str += unidades[resto];
+        else if (resto < 20) str += especiais10[resto - 10];
+        else {
+          const d = Math.floor(resto / 10);
+          const u = resto % 10;
+          str += dezenas[d];
+          if (u > 0) str += " e " + unidades[u];
+        }
+      }
+      return str;
+    }
+
+    function parte(n, milharNome) {
+      if (n === 0) return "";
+      let texto = converteMilhar(n);
+      if (n === 1 && milharNome === "mil") texto = "um";
+      if (n > 0) texto += " " + milharNome;
+      return texto;
+    }
+
+    const milhoes = Math.floor(num / 1000000);
+    const milhares = Math.floor((num % 1000000) / 1000);
+    const resto = num % 1000;
+    let resultado = "";
+    if (milhoes > 0) {
+      resultado += parte(milhoes, milhoes === 1 ? "milhão" : "milhões");
+      if (milhares > 0 || resto > 0) resultado += " e ";
+    }
+    if (milhares > 0) {
+      resultado += parte(milhares, "mil");
+      if (resto > 0) resultado += " e ";
+    }
+    if (resto > 0) {
+      if (resto === 100 && milhares === 0 && milhoes === 0) resultado += "cem";
+      else resultado += converteMilhar(resto);
+    }
+    return resultado.trim();
+  }
+
+  function updateTotalDisplay() {
+    const qtd = parseInt(document.getElementById("quantidade").value) || 0;
+    let unitStr = document.getElementById("valorUnitario").value.replace(/\./g, '').replace(',', '.');
+    let unitVal = parseFloat(unitStr);
+    if (isNaN(unitVal)) unitVal = 0;
+    const total = qtd * unitVal;
+    document.getElementById("totalFormatado").innerHTML = `R$ ${formatMoneyBRL(total)}`;
+    document.getElementById("totalExtenso").innerHTML = `<i class="fas fa-scroll"></i> ${numberToExtensoReais(total)}`;
+    return { total, unitVal };
+  }
+
+  function getFormData() {
+    const cliente = document.getElementById("cliente").value.trim();
+    const responsavel = document.getElementById("responsavel").value.trim();
+    const tipoServico = document.getElementById("tipoServico").value;
+    const dataEvento = document.getElementById("dataEvento").value;
+    const enderecoEvento = document.getElementById("enderecoEvento").value.trim();
+    const quantidade = parseInt(document.getElementById("quantidade").value);
+    let unitStr = document.getElementById("valorUnitario").value.replace(/\./g, '').replace(',', '.');
+    let unitVal = parseFloat(unitStr);
+    const descricaoMenu = document.getElementById("descricaoMenu").value.trim();
+    if (isNaN(quantidade) || quantidade < 1) throw new Error("Quantidade inválida");
+    if (isNaN(unitVal) || unitVal <= 0) throw new Error("Valor unitário inválido");
+    if (!cliente || !responsavel || !descricaoMenu || !dataEvento || !enderecoEvento) throw new Error("Preencha todos os campos obrigatórios (*)");
+    const totalNum = quantidade * unitVal;
+    return { cliente, responsavel, tipoServico, dataEvento, enderecoEvento, quantidade, valorUnitarioNum: unitVal, descricaoMenu, totalNum };
+  }
+
+  function clearForm() {
+    document.getElementById("editId").value = "";
+    document.getElementById("cliente").value = "";
+    document.getElementById("responsavel").value = "";
+    document.getElementById("tipoServico").value = "Almoço";
+    document.getElementById("dataEvento").value = "2026-06-17";
+    document.getElementById("enderecoEvento").value = "";
+    document.getElementById("quantidade").value = "50";
+    document.getElementById("valorUnitario").value = "187,00";
+    document.getElementById("descricaoMenu").value = "";
+    updateTotalDisplay();
+  }
+
+  function populateForm(b) {
+    document.getElementById("editId").value = b.id;
+    document.getElementById("cliente").value = b.cliente;
+    document.getElementById("responsavel").value = b.responsavel;
+    document.getElementById("tipoServico").value = b.tipoServico;
+    document.getElementById("dataEvento").value = b.dataEvento;
+    document.getElementById("enderecoEvento").value = b.enderecoEvento || "";
+    document.getElementById("quantidade").value = b.quantidade;
+    document.getElementById("valorUnitario").value = formatMoneyBRL(b.valorUnitarioNum);
+    document.getElementById("descricaoMenu").value = b.descricaoMenu;
+    updateTotalDisplay();
+  }
+
+  function saveBudget(andPrint = true) {
+    try {
+      const formData = getFormData();
+      const editId = document.getElementById("editId").value;
+      if (editId) {
+        const idx = budgets.findIndex(b => b.id == editId);
+        if (idx !== -1) {
+          budgets[idx] = { ...budgets[idx], ...formData, id: parseInt(editId), criadoEm: new Date().toISOString() };
+        } else throw new Error("Orçamento não encontrado");
+      } else {
+        const newId = Date.now();
+        budgets.push({ id: newId, ...formData, criadoEm: new Date().toISOString() });
+      }
+      saveToStorage();
+      renderHistory();
+      if (andPrint) {
+        generatePDF(formData);
+      } else {
+        alert("Orçamento salvo com sucesso!");
+      }
+      if (!andPrint) clearForm();
+      else clearForm();
+    } catch (err) {
+      alert("Erro: " + err.message);
+    }
+  }
+
+  function deleteBudget(id) {
+    if (confirm("Excluir permanentemente este orçamento?")) {
+      budgets = budgets.filter(b => b.id !== id);
+      saveToStorage();
+      renderHistory();
+      if (document.getElementById("editId").value == id) clearForm();
+    }
+  }
+
+  function editBudget(id) {
+    const found = budgets.find(b => b.id === id);
+    if (found) populateForm(found);
+  }
+
+  // ---------- GERADOR DE PDF VIA IMPRESSÃO COM TABELA E CABEÇALHO REPETIDO (SEM CORTES) ----------
+  function generatePDF(data) {
+    const hoje = new Date();
+    const dataExtenso = hoje.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+    const cidade = "Manaus";
+    const unitExtenso = numberToExtensoReais(data.valorUnitarioNum);
+    const totalExtenso = numberToExtensoReais(data.totalNum);
+    const valorUnitStr = formatMoneyBRL(data.valorUnitarioNum);
+    const totalStr = formatMoneyBRL(data.totalNum);
+    const menuHtml = data.descricaoMenu.replace(/\n/g, '<br>');
+    const dataEventoFormat = new Date(data.dataEvento).toLocaleDateString('pt-BR');
+    const preposicao = preposicaoParaCliente(data.cliente);
+    const saudacaoCliente = `${preposicao} ${data.cliente}`;
+
+    // Monta o HTML completo com tabela para repetir cabeçalho e rodapé
+    const htmlContent = `<!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>Orçamento ${data.cliente}</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+        body {
+          font-family: 'Inter', 'Times New Roman', serif;
+          background: white;
+          padding: 20px;
+          margin: 0;
+        }
+        .print-table {
+          width: 100%;
+          max-width: 800px;
+          margin: 0 auto;
+          border-collapse: collapse;
+        }
+        .print-table thead {
+          display: table-header-group;
+        }
+        .print-table tfoot {
+          display: table-footer-group;
+        }
+        .print-table th, .print-table td {
+          padding: 0;
+          vertical-align: top;
+        }
+        .header-content {
+          border-bottom: 1px solid #ccc;
+          padding-bottom: 8px;
+          margin-bottom: 20px;
+        }
+        .footer-content {
+          border-top: 1px solid #ccc;
+          padding-top: 8px;
+          margin-top: 20px;
+          font-size: 9px;
+          text-align: center;
+          color: #555;
+        }
+        .content-cell {
+          padding: 10px 0;
+        }
+        .menu-box {
+          background: #faf5eb;
+          padding: 12px;
+          border-radius: 12px;
+          margin: 16px 0;
+        }
+        .detalhe {
+          margin: 20px 0;
+        }
+        .info-adicional {
+          margin: 16px 0;
+          padding: 12px;
+          background: #f6fafe;
+          border-radius: 14px;
+        }
+        h3 {
+          color: #c17b2e;
+          margin-bottom: 8px;
+        }
+        p {
+          margin: 6px 0;
+        }
+        @media print {
+          body {
+            padding: 0;
+            margin: 0;
+          }
+          .print-table {
+            max-width: 100%;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th style="display: block; width: 100%;">
+              <div class="header-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div style="background: #f9b23f; width: 45px; height: 45px; border-radius: 30px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: #1e2a41;"><i class="fas fa-utensils"></i></div>
+                    <div><strong>Simone Nunes Buffet</strong><br><span style="font-size:12px;">CHEF DE COZINHA</span></div>
+                  </div>
+                  <div style="text-align: right; font-size: 11px; color: #2c3e50;">
+                    Rua Campina Verde, 124 – Flores | CEP 69.058-840<br>
+                    CNPJ 34.739.419/0001-81 | Tel: (92) 98802-0625<br>
+                    simoneeventos15@gmail.com – Manaus/AM
+                  </div>
+                </div>
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="content-cell">
+              <div><strong>${cidade}, ${dataExtenso}</strong></div>
+              <div style="margin-top: 16px;"><strong>${saudacaoCliente}</strong><br>Att.: ${data.responsavel}</div>
+              <div style="margin: 16px 0;"><strong>Assunto: Orçamento – ${data.tipoServico}</strong></div>
+              <p>Prezada Senhora,</p>
+              <p style="margin: 12px 0;">Apresentamos o orçamento para fornecimento de serviço de ${data.tipoServico.toLowerCase()} para <strong>${data.quantidade} pessoas</strong>, a ser realizado no local: <strong>${data.enderecoEvento}</strong>, no dia <strong>${dataEventoFormat}</strong>, conforme especificações abaixo.</p>
+              
+              <div class="menu-box">
+                <strong>🍽️ MENU OFERECIDO E INFRAESTRUTURA</strong><br>
+                <div style="margin-top: 8px;">${menuHtml}</div>
+              </div>
+
+              <div class="detalhe">
+                <h3>📊 DETALHAMENTO FINANCEIRO</h3>
+                <p>✔ Valor por pessoa: <strong>R$ ${valorUnitStr}</strong> (${unitExtenso})</p>
+                <p>✔ Valor Total do Serviço: <strong>R$ ${totalStr}</strong> (${totalExtenso})</p>
+              </div>
+
+              <div style="margin-top: 30px;">
+                Atenciosamente,<br><br>
+                <strong>Simone Nunes</strong><br>
+                Chef & Cozinha
+              </div>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              <div class="footer-content">
+                Simone Nunes Buffet · Sistema de Gestão · Orçamento gerado em ${new Date().toLocaleString()}
+              </div>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </body>
+    </html>`;
+
+    // Abre uma janela para impressão
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(htmlContent);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+  }
+
+  function generateCurrentAndPrint() {
+    try {
+      const data = getFormData();
+      generatePDF(data);
+    } catch (err) {
+      alert("Erro ao gerar PDF: " + err.message);
+    }
+  }
+
+  function renderHistory() {
+    const tbody = document.getElementById("historyTbody");
+    if (!budgets.length) {
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="6">Nenhum orçamento salvo. Crie um novo!</td></tr>';
+      return;
+    }
+    tbody.innerHTML = budgets.map(b => `
+      <tr>
+        <td>${escapeHtml(b.cliente)}</td>
+        <td>${escapeHtml(b.responsavel)}</td>
+        <td>${b.tipoServico}</td>
+        <td>${new Date(b.dataEvento).toLocaleDateString('pt-BR')}</td>
+        <td>R$ ${formatMoneyBRL(b.totalNum)}</td>
+        <td class="action-icons">
+          <i class="fas fa-edit" title="Editar" onclick="editBudget(${b.id})"></i>
+          <i class="fas fa-trash-alt" title="Excluir" onclick="deleteBudget(${b.id})"></i>
+          <i class="fas fa-print" title="Gerar PDF" onclick="generatePDFById(${b.id})"></i>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  function generatePDFById(id) {
+    const budget = budgets.find(b => b.id === id);
+    if (budget) generatePDF(budget);
+    else alert("Orçamento não encontrado");
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // Event listeners
+  document.getElementById("quantidade").addEventListener("input", updateTotalDisplay);
+  document.getElementById("valorUnitario").addEventListener("input", updateTotalDisplay);
+  document.getElementById("btnSalvarGerar").addEventListener("click", () => saveBudget(true));
+  document.getElementById("btnLimpar").addEventListener("click", clearForm);
+  document.getElementById("btnGerarAtual").addEventListener("click", generateCurrentAndPrint);
+  window.deleteBudget = deleteBudget;
+  window.editBudget = editBudget;
+  window.generatePDFById = generatePDFById;
+
+  loadFromStorage();
+  updateTotalDisplay();
+</script>
+</body>
+</html>
